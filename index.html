@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA VUELTA | Donde las oportunidades se encuentran</title>
+<style>
+:root {
+  --verde:#0b3d2e;
+  --dorado:#f4b000;
+  --crema:#f8f1e1;
+  --texto:#26332b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--texto);
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 7%;
+  border-bottom:1px solid #eee;
+  gap:15px;
+}
+.logo {
+  color:var(--verde);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span { color:var(--dorado); }
+nav { display:flex; gap:22px; }
+nav a { text-decoration:none; color:var(--verde); }
+button {
+  padding:12px 17px;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.primary { background:var(--verde); color:white; }
+.secondary { background:white; color:var(--verde); border:1px solid var(--verde); }
+.hero {
+  background:var(--crema);
+  padding:85px 8%;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:35px;
+}
+.hero h1 {
+  font-size:clamp(40px,6vw,65px);
+  color:var(--verde);
+  line-height:1.05;
+  margin:15px 0;
+}
+.hero p { font-size:18px; line-height:1.6; color:#58645b; }
+.eyebrow {
+  color:#927000;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+}
+.search {
+  display:flex;
+  gap:8px;
+  margin-top:25px;
+  background:white;
+  padding:8px;
+  border-radius:10px;
+}
+.search input {
+  flex:1;
+  min-width:0;
+  border:0;
+  padding:12px;
+  outline:none;
+  font-size:15px;
+}
+.symbol {
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:var(--verde);
+  color:var(--dorado);
+  display:grid;
+  place-items:center;
+  font-size:130px;
+  font-weight:bold;
+  margin:auto;
+  box-shadow:15px 15px 0 var(--dorado);
+}
+section { padding:65px 8%; }
+h2 { color:var(--verde); font-size:32px; }
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:28px;
+}
+.category {
+  border:1px solid #e4e9e4;
+  border-radius:13px;
+  padding:23px;
+  background:white;
+}
+.category .emoji { font-size:30px; }
+.category h3 { color:var(--verde); }
+.category p { color:#66736b; font-size:14px; line-height:1.5; }
+.category button { margin-top:10px; }
+.how { background:#f6f8f5; }
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.step {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+}
+.step h3 { color:var(--verde); }
+.step p { line-height:1.6; color:#66736b; }
+.cta {
+  background:var(--verde);
+  color:white;
+  border-radius:15px;
+  padding:35px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.cta h2 { color:white; }
+.cta button { background:var(--dorado); color:#17271e; }
+footer {
+  padding:30px 8% 18px;
+  border-top:1px solid #eee;
+  color:#68746c;
+  font-size:13px;
+}
+.footer-bottom {
+  text-align:center;
+  border-top:1px solid #eee;
+  margin-top:22px;
+  padding-top:17px;
+}
+.footer-bottom strong { color:var(--verde); }
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0009;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.modal.open { display:flex; }
+.panel {
+  background:white;
+  padding:27px;
+  border-radius:14px;
+  width:100%;
+  max-width:440px;
+}
+.panel h2 { font-size:25px; }
+.panel input,.panel textarea,.panel select {
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:7px;
+}
+.panel button { width:100%; margin-top:8px; }
+.small { font-size:12px; color:#68746c; line-height:1.5; }
+@media(max-width:800px) {
+  nav { display:none; }
+  .hero { grid-template-columns:1fr; padding:55px 6%; }
+  .symbol { width:190px; height:190px; font-size:95px; }
+  .categories { grid-template-columns:repeat(2,1fr); }
+  .steps { grid-template-columns:1fr; }
+  .cta { display:block; }
+  .cta button { margin-top:15px; }
+}
+@media(max-width:480px) {
+  header { padding:15px 5%; }
+  header .secondary { display:none; }
+  .categories { gap:9px; }
+  .category { padding:14px; }
+  .search { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">◈ LA <span>VUELTA</span></div>
+  <nav>
+    <a href="#explorar">Explorar</a>
+    <a href="#funciona">Cómo funciona</a>
+    <a href="#ofrecer">Oportunidades</a>
+  </nav>
+  <div>
+    <button class="secondary" onclick="abrir('profesional')">Ofrecer servicios</button>
+    <button class="primary" onclick="abrir('solicitud')">Publicar solicitud</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Una plataforma hecha para conectar</div>
+      <h1>¿Qué vuelta necesitas resolver?</h1>
+      <p>Encuentra personas, talentos y negocios que pueden ayudarte. O muestra lo que sabes hacer y conecta con nuevas oportunidades en cualquier lugar de Colombia.</p>
+      <div class="search">
+        <input id="busqueda" placeholder="Ej. diseño, plomería, clases...">
+        <button class="primary" onclick="buscar()">Buscar servicios</button>
+      </div>
+      <p id="resultado" class="small"></p>
+    </div>
+    <div class="symbol">V</div>
+  </div>
+
+  <section id="explorar">
+    <div class="eyebrow">Explora posibilidades</div>
+    <h2>¿Qué estás buscando?</h2>
+    <p>Una vuelta puede empezar con una búsqueda.</p>
+    <div class="categories">
+      <article class="category">
+        <div class="emoji">🛠️</div>
+        <h3>Hogar y reparaciones</h3>
+        <p>Mantenimiento, instalaciones y oficios.</p>
+        <button class="secondary" onclick="elegir('Hogar y reparaciones')">Explorar</button>
+      </article>
+      <article class="category">
+        <div class="emoji">💻</div>
+        <h3>Servicios digitales</h3>
+        <p>Diseño, páginas web, edición y tecnología.</p>
+        <button class="secondary" onclick="elegir('Servicios digitales')">Explorar</button>
+      </article>
+      <article class="category">
+        <div class="emoji">📚</div>
+        <h3>Clases y asesorías</h3>
+        <p>Aprendizaje, acompañamiento y conocimiento.</p>
+        <button class="secondary" onclick="elegir('Clases y asesorías')">Explorar</button>
+      </article>
+      <article class="category">
+        <div class="emoji">🍽️</div>
+        <h3>Negocios y eventos</h3>
+        <p>Comida, fotografía, eventos y mucho más.</p>
+        <button class="secondary" onclick="elegir('Negocios y eventos')">Explorar</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="how" id="funciona">
+    <div class="eyebrow">Simple y directo</div>
+    <h2>Así funciona LA VUELTA</h2>
+    <div class="steps">
+      <article class="step">
+        <h3>01. Encuentra</h3>
+        <p>Explora servicios y profesionales o cuéntanos qué trabajo necesitas resolver.</p>
+      </article>
+      <article class="step">
+        <h3>02. Elige</h3>
+        <p>Contrata directamente un servicio publicado o solicita una cotización personalizada.</p>
+      </article>
+      <article class="step">
+        <h3>03. Conecta</h3>
+        <p>Encuentra a la persona indicada y acuerda los detalles del trabajo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="ofrecer">
+    <div class="cta">
+      <div>
+        <h2>¿Tienes un talento o servicio para ofrecer?</h2>
+        <p>Haz que más personas conozcan lo que sabes hacer.</p>
+      </div>
+      <button onclick="abrir('profesional')">Quiero ofrecer mis servicios</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">LA <span>VUELTA</span></div>
+  <p>Donde las oportunidades se encuentran.</p>
+  <p>Colombia · Conectamos personas, impulsamos negocios y creamos oportunidades.</p>
+  <div class="footer-bottom">
+    Una iniciativa creada por <strong>Joseph Mauricio Márquez</strong>.
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="panel">
+    <button class="secondary" onclick="cerrar()">Cerrar ✕</button>
+    <h2 id="tituloModal">Publicar una solicitud</h2>
+    <p>Esta es una demostración inicial del formulario.</p>
+    <form onsubmit="enviar(event)">
+      <input required placeholder="Tu nombre">
+      <input required placeholder="Correo o teléfono">
+      <textarea required rows="3" placeholder="Cuéntanos qué servicio necesitas u ofreces"></textarea>
+      <select>
+        <option>Cotización personalizada</option>
+        <option>Contratación directa</option>
+      </select>
+      <button class="primary" type="submit">Continuar</button>
+    </form>
+    <p class="small">Esta versión todavía no guarda ni envía datos. No introduzcas información personal real.</p>
+    <p id="mensaje" class="small"></p>
+  </div>
+</div>
+
+<script>
+function buscar() {
+  const texto = document.getElementById('busqueda').value.trim();
+  document.getElementById('resultado').textContent = texto
+    ? 'La búsqueda de "' + texto + '" estará disponible cuando conectemos el catálogo de servicios.'
+    : 'Escribe qué servicio estás buscando.';
+}
+function elegir(categoria) {
+  document.getElementById('busqueda').value = categoria;
+  document.getElementById('explorar').scrollIntoView({behavior:'smooth'});
+  buscar();
+}
+function abrir(tipo) {
+  document.getElementById('tituloModal').textContent =
+    tipo === 'profesional' ? 'Ofrece tus servicios' : 'Publica una solicitud';
+  document.getElementById('modal').classList.add('open');
+}
+function cerrar() {
+  document.getElementById('modal').classList.remove('open');
+}
+function enviar(evento) {
+  evento.preventDefault();
+  document.getElementById('mensaje').textContent =
+    '¡Formulario probado! Más adelante conectaremos esta función para guardar solicitudes.';
+}
+</script>
+</body>
+</html>
