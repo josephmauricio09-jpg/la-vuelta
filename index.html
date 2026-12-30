@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -29,6 +28,7 @@ body {
 button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 a {color:inherit}
+[hidden] {display:none !important}
 .container {width:min(1120px,90%);margin:auto}
 header {
   position:sticky;top:0;z-index:20;
@@ -51,12 +51,13 @@ nav a {
   color:var(--verde);
 }
 nav a:hover {color:#a77b00}
-.actions {display:flex;gap:9px}
+.actions {display:flex;gap:9px;align-items:center}
 .btn {
   border:0;border-radius:8px;padding:12px 17px;
   font-weight:700;transition:.2s;
 }
 .btn:hover {transform:translateY(-2px)}
+.btn:disabled {opacity:.65;cursor:not-allowed;transform:none}
 .btn-primary {background:var(--verde);color:white}
 .btn-primary:hover {background:var(--verde2)}
 .btn-secondary {
@@ -94,9 +95,7 @@ h1 {
   padding:12px;font-size:15px;
 }
 .hero-note {font-size:12px;color:var(--gris);margin-top:13px}
-.symbol-wrap {
-  display:grid;place-items:center;
-}
+.symbol-wrap {display:grid;place-items:center}
 .symbol {
   width:250px;height:250px;border-radius:50%;
   background:var(--verde);color:var(--dorado);
@@ -107,9 +106,7 @@ section {padding:70px 0}
 .section-head {margin-bottom:27px}
 h2 {color:var(--verde);font-size:32px;margin:10px 0}
 .section-desc {color:var(--gris);line-height:1.6}
-.categories {
-  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
-}
+.categories {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .category {
   border:1px solid var(--borde);border-radius:13px;
   padding:22px;background:white;text-align:left;
@@ -133,9 +130,7 @@ h2 {color:var(--verde);font-size:32px;margin:10px 0}
   padding:11px;border:1px solid var(--borde);
   border-radius:8px;background:white;color:var(--verde);
 }
-.services {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
+.services {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .service {
   background:white;border:1px solid var(--borde);
   border-radius:13px;overflow:hidden;box-shadow:0 5px 18px rgba(0,0,0,.025);
@@ -161,12 +156,8 @@ h2 {color:var(--verde);font-size:32px;margin:10px 0}
   color:var(--gris);
 }
 .how {background:white}
-.steps {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-.step {
-  border:1px solid var(--borde);padding:25px;border-radius:12px;
-}
+.steps {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step {border:1px solid var(--borde);padding:25px;border-radius:12px}
 .step-number {color:var(--dorado);font-weight:900;font-size:26px}
 .step h3 {color:var(--verde)}
 .step p {color:var(--gris);line-height:1.6;font-size:14px}
@@ -178,9 +169,7 @@ h2 {color:var(--verde);font-size:32px;margin:10px 0}
 .cta h2 {color:white}
 .cta p {color:#d9e4dc;line-height:1.6}
 footer {background:#f8faf7;padding:38px 0 20px}
-.footer-content {
-  display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;
-}
+.footer-content {display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
 footer p {color:var(--gris);font-size:13px;line-height:1.6}
 .footer-bottom {
   border-top:1px solid var(--borde);margin-top:25px;
@@ -204,9 +193,7 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
 }
 .panel label {font-size:13px;font-weight:700;color:var(--verde)}
 .panel .btn {width:100%;margin-top:8px}
-.panel-close {
-  display:flex;justify-content:flex-end;
-}
+.panel-close {display:flex;justify-content:flex-end}
 .small {font-size:12px;color:var(--gris);line-height:1.5}
 .toast {
   position:fixed;bottom:20px;left:50%;
@@ -217,9 +204,19 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
 }
 .toast.show {display:block}
 .detail-price {font-size:20px;font-weight:800;color:var(--verde)}
+.auth-switch {display:flex;gap:8px;margin:16px 0 20px}
+.auth-switch .btn {flex:1}
+.auth-message {
+  display:none;padding:11px 13px;border-radius:8px;
+  margin:12px 0;font-size:13px;line-height:1.5;
+}
+.auth-message.show {display:block}
+.auth-message.error {background:#fff0ef;color:#9d2922;border:1px solid #f2c8c4}
+.auth-message.success {background:#eef8f0;color:#176338;border:1px solid #c8e7d0}
+.auth-message.info {background:#eef4f8;color:#23516c;border:1px solid #cbdde8}
+.user-greeting {font-size:12px;color:var(--verde);font-weight:700;max-width:150px}
 @media(max-width:850px) {
   nav {gap:12px}
-  .actions .btn-secondary {display:none}
   .categories {grid-template-columns:repeat(2,1fr)}
   .services {grid-template-columns:repeat(2,1fr)}
   .hero-grid {grid-template-columns:1fr}
@@ -230,6 +227,7 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
   nav {display:none}
   .logo {font-size:20px}
   .actions .btn {padding:10px;font-size:12px}
+  .user-greeting {display:none}
   .hero {padding:52px 0}
   .hero-copy {font-size:16px}
   .search {flex-direction:column}
@@ -245,6 +243,7 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
   .cta {display:block;padding:26px}
   .cta .btn {margin-top:12px}
   .symbol-wrap {padding:15px}
+  .panel {padding:21px}
 }
 </style>
 </head>
@@ -259,9 +258,13 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
       <a href="#funciona">Cómo funciona</a>
       <a href="#ofrecer">Oportunidades</a>
     </nav>
-    <div class="actions">
-      <button class="btn btn-secondary" onclick="abrirFormulario('proveedor')">Ofrecer servicios</button>
-      <button class="btn btn-primary" onclick="abrirFormulario('solicitud')">Publicar solicitud</button>
+    <div class="actions" id="accionesInvitado">
+      <button class="btn btn-secondary" onclick="abrirAcceso('login')">Iniciar sesión</button>
+      <button class="btn btn-primary" onclick="abrirAcceso('registro')">Crear cuenta</button>
+    </div>
+    <div class="actions" id="accionesUsuario" hidden>
+      <span class="user-greeting" id="saludoUsuario"></span>
+      <button class="btn btn-secondary" onclick="cerrarSesion()">Cerrar sesión</button>
     </div>
   </div>
 </header>
@@ -351,9 +354,9 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
         <div>
           <div class="eyebrow" style="color:#f4c94e">Tu talento tiene oportunidades</div>
           <h2>¿Tienes un talento o servicio para ofrecer?</h2>
-          <p>Haz que más personas conozcan lo que sabes hacer.</p>
+          <p>Crea tu cuenta como proveedor y prepárate para mostrar lo que sabes hacer.</p>
         </div>
-        <button class="btn btn-gold" onclick="abrirFormulario('proveedor')">Quiero ofrecer mis servicios</button>
+        <button class="btn btn-gold" onclick="iniciarComoProveedor()">Quiero ofrecer mis servicios</button>
       </div>
     </div>
   </section>
@@ -373,26 +376,59 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
   </div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal" onclick="if(event.target===this) cerrarModal()">
+<!-- Ventana de registro e inicio de sesión -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitulo" onclick="if(event.target===this) cerrarAcceso()">
   <div class="panel">
-    <div class="panel-close"><button class="btn btn-secondary" onclick="cerrarModal()">Cerrar ✕</button></div>
-    <h2 id="tituloModal">Solicitar información</h2>
-    <p id="descripcionModal" class="section-desc">Completa los datos de demostración.</p>
-    <form id="formulario" onsubmit="enviarFormulario(event)">
-      <label for="nombre">Nombre</label>
-      <input id="nombre" required maxlength="80" placeholder="Tu nombre">
-      <label for="contacto">Correo o teléfono</label>
-      <input id="contacto" required maxlength="120" placeholder="Tu medio de contacto">
-      <label for="detalle">Cuéntanos más</label>
-      <textarea id="detalle" required maxlength="1000" rows="4" placeholder="Describe lo que necesitas u ofreces"></textarea>
-      <label for="modalTipo">Modalidad</label>
-      <select id="modalTipo">
-        <option>Cotización personalizada</option>
-        <option>Contratación directa</option>
-      </select>
-      <button class="btn btn-primary" type="submit">Enviar solicitud de prueba</button>
+    <div class="panel-close"><button class="btn btn-secondary" type="button" onclick="cerrarAcceso()">Cerrar ✕</button></div>
+    <h2 id="authTitulo">Bienvenido a LA VUELTA</h2>
+    <p class="section-desc" id="authDescripcion">Ingresa a tu cuenta para continuar.</p>
+    <div class="auth-switch">
+      <button class="btn btn-secondary" id="pestanaLogin" type="button" onclick="cambiarModoAcceso('login')">Iniciar sesión</button>
+      <button class="btn btn-primary" id="pestanaRegistro" type="button" onclick="cambiarModoAcceso('registro')">Crear cuenta</button>
+    </div>
+    <div id="authMensaje" class="auth-message" role="status" aria-live="polite"></div>
+    <form id="authForm" onsubmit="enviarAcceso(event)">
+      <div id="campoNombre">
+        <label for="authNombre">Nombre completo</label>
+        <input id="authNombre" type="text" maxlength="80" autocomplete="name" placeholder="Escribe tu nombre">
+      </div>
+      <div id="campoRol">
+        <label for="authRol">¿Cómo quieres participar en LA VUELTA?</label>
+        <select id="authRol">
+          <option value="cliente">Soy cliente: busco y contrato servicios</option>
+          <option value="proveedor">Soy proveedor: ofrezco mis servicios</option>
+        </select>
+      </div>
+      <label for="authEmail">Correo electrónico</label>
+      <input id="authEmail" type="email" required maxlength="254" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+      <label for="authPassword">Contraseña</label>
+      <input id="authPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+      <button class="btn btn-primary" id="authSubmit" type="submit">Crear mi cuenta</button>
     </form>
-    <p class="small">Demostración: este formulario no transmite ni almacena datos. No introduzcas información personal real.</p>
+    <p class="small" id="authNota">Al crear una cuenta, recibirás un correo para confirmar tu dirección. No compartas tu contraseña con nadie.</p>
+  </div>
+</div>
+
+<!-- Formulario para registrar solicitudes de información -->
+<div class="modal" id="solicitudModal" role="dialog" aria-modal="true" aria-labelledby="solicitudTitulo" onclick="if(event.target===this) cerrarSolicitud()">
+  <div class="panel">
+    <div class="panel-close"><button class="btn btn-secondary" type="button" onclick="cerrarSolicitud()">Cerrar ✕</button></div>
+    <h2 id="solicitudTitulo">Solicitar información</h2>
+    <p class="section-desc">Cuéntanos qué necesitas. Tu solicitud quedará guardada en LA VUELTA.</p>
+    <div id="solicitudMensaje" class="auth-message" role="status" aria-live="polite"></div>
+    <form id="solicitudForm" onsubmit="enviarSolicitud(event)">
+      <label for="solicitudServicio">Servicio</label>
+      <input id="solicitudServicio" type="text" readonly>
+      <label for="solicitudDetalle">¿Qué información necesitas?</label>
+      <textarea id="solicitudDetalle" required minlength="10" maxlength="2000" rows="4" placeholder="Describe brevemente lo que necesitas..."></textarea>
+      <label for="solicitudModalidad">Modalidad</label>
+      <select id="solicitudModalidad">
+        <option value="cotizacion">Cotización personalizada</option>
+        <option value="directa">Contratación directa</option>
+      </select>
+      <button class="btn btn-primary" id="solicitudEnviar" type="submit">Enviar solicitud</button>
+    </form>
+    <p class="small">La solicitud se guardará en tu cuenta. Todavía no se enviará a un proveedor ni generará una contratación; esa conexión será una siguiente etapa.</p>
   </div>
 </div>
 
@@ -402,9 +438,24 @@ footer p {color:var(--gris);font-size:13px;line-height:1.6}
     <div id="detalleContenido"></div>
   </div>
 </div>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- Biblioteca oficial de Supabase para JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// La clave sb_publishable está diseñada para utilizarse desde el navegador.
+// La seguridad de los datos se controla también con RLS y políticas en Supabase.
+const SUPABASE_URL = 'https://ueydxgndrcqtmpeoogxn.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_dKndwtXRQn7wp7s5j6IU2Q_ncfdc3XH';
+
+let supabaseClient = null;
+let usuarioActual = null;
+let perfilActual = null;
+let modoAcceso = 'registro';
+let rolPreferido = 'cliente';
+let categoriaActual = '';
+let busquedaActual = '';
+
 const servicios = [
   {id:1,nombre:'Diseño de logotipos',categoria:'Servicios digitales',descripcion:'Diseño de identidad visual para negocios y emprendimientos.',precio:'Desde $40.000 COP',icono:'🎨'},
   {id:2,nombre:'Creación de páginas web',categoria:'Servicios digitales',descripcion:'Diseño y desarrollo de páginas web para proyectos y negocios.',precio:'Desde $150.000 COP',icono:'💻'},
@@ -416,8 +467,188 @@ const servicios = [
   {id:8,nombre:'Comida para eventos',categoria:'Negocios y eventos',descripcion:'Preparación de alimentos para reuniones y eventos.',precio:'Precio por acordar',icono:'🍽️'}
 ];
 
-let categoriaActual = '';
-let busquedaActual = '';
+function iniciarSupabase() {
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    mostrarAviso('No se pudo cargar la conexión. Revisa tu conexión a internet y recarga la página.');
+    return;
+  }
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  supabaseClient.auth.onAuthStateChange((_evento, sesion) => {
+    usuarioActual = sesion ? sesion.user : null;
+    actualizarInterfazUsuario();
+    if (usuarioActual) {
+      // Se difiere la consulta para no ejecutar otra llamada de Supabase dentro del callback.
+      window.setTimeout(() => cargarPerfil(usuarioActual.id), 0);
+    } else {
+      perfilActual = null;
+    }
+  });
+  supabaseClient.auth.getSession().then(({data, error}) => {
+    if (error) {
+      mostrarAviso('No pudimos revisar tu sesión. Recarga la página.');
+      return;
+    }
+    usuarioActual = data.session ? data.session.user : null;
+    actualizarInterfazUsuario();
+    if (usuarioActual) cargarPerfil(usuarioActual.id);
+  });
+}
+
+function actualizarInterfazUsuario() {
+  const invitado = document.getElementById('accionesInvitado');
+  const conectado = document.getElementById('accionesUsuario');
+  const saludo = document.getElementById('saludoUsuario');
+  if (usuarioActual) {
+    invitado.hidden = true;
+    conectado.hidden = false;
+    const nombre = usuarioActual.user_metadata?.full_name || usuarioActual.email || 'Usuario';
+    saludo.textContent = 'Hola, ' + nombre.split(' ')[0];
+  } else {
+    invitado.hidden = false;
+    conectado.hidden = true;
+    saludo.textContent = '';
+  }
+}
+
+async function cargarPerfil(userId) {
+  if (!supabaseClient || !userId) return;
+  const {data, error} = await supabaseClient
+    .from('profiles')
+    .select('full_name, role')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) {
+    console.warn('No se pudo consultar el perfil:', error.message);
+    return;
+  }
+  perfilActual = data;
+}
+
+function abrirAcceso(modo='registro', rol='cliente') {
+  rolPreferido = rol === 'proveedor' ? 'proveedor' : 'cliente';
+  cambiarModoAcceso(modo);
+  document.getElementById('authModal').classList.add('open');
+}
+
+function iniciarComoProveedor() {
+  if (usuarioActual) {
+    const rol = perfilActual?.role || usuarioActual.user_metadata?.role;
+    if (rol === 'proveedor') {
+      mostrarAviso('Tu cuenta ya está registrada como proveedor. La publicación de servicios se habilitará en la siguiente etapa.');
+    } else {
+      mostrarAviso('Tu cuenta está registrada como cliente. Por ahora, el tipo de cuenta se elige al registrarse.');
+    }
+    return;
+  }
+  abrirAcceso('registro','proveedor');
+}
+
+function cambiarModoAcceso(modo) {
+  modoAcceso = modo === 'login' ? 'login' : 'registro';
+  const esRegistro = modoAcceso === 'registro';
+  document.getElementById('authTitulo').textContent = esRegistro ? 'Crea tu cuenta en LA VUELTA' : 'Bienvenido de nuevo';
+  document.getElementById('authDescripcion').textContent = esRegistro
+    ? 'Únete y conecta con nuevas oportunidades.'
+    : 'Ingresa con el correo y la contraseña de tu cuenta.';
+  document.getElementById('campoNombre').hidden = !esRegistro;
+  document.getElementById('campoRol').hidden = !esRegistro;
+  document.getElementById('authNombre').required = esRegistro;
+  document.getElementById('authPassword').autocomplete = esRegistro ? 'new-password' : 'current-password';
+  document.getElementById('authSubmit').textContent = esRegistro ? 'Crear mi cuenta' : 'Iniciar sesión';
+  document.getElementById('authNota').textContent = esRegistro
+    ? 'Recibirás un correo para confirmar tu dirección. Usa una contraseña única y no la compartas.'
+    : 'Si confirmaste tu correo, podrás entrar con tus datos de acceso.';
+  document.getElementById('pestanaLogin').className = esRegistro ? 'btn btn-secondary' : 'btn btn-primary';
+  document.getElementById('pestanaRegistro').className = esRegistro ? 'btn btn-primary' : 'btn btn-secondary';
+  document.getElementById('authRol').value = rolPreferido;
+  ocultarMensajeAcceso();
+}
+
+function mostrarMensajeAcceso(mensaje, tipo='info') {
+  const caja = document.getElementById('authMensaje');
+  caja.textContent = mensaje;
+  caja.className = 'auth-message show ' + tipo;
+}
+
+function ocultarMensajeAcceso() {
+  const caja = document.getElementById('authMensaje');
+  caja.textContent = '';
+  caja.className = 'auth-message';
+}
+
+async function enviarAcceso(evento) {
+  evento.preventDefault();
+  if (!supabaseClient) {
+    mostrarMensajeAcceso('La conexión con Supabase no está disponible. Recarga la página e inténtalo de nuevo.','error');
+    return;
+  }
+  const boton = document.getElementById('authSubmit');
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  boton.disabled = true;
+  boton.textContent = 'Procesando...';
+  ocultarMensajeAcceso();
+
+  try {
+    if (modoAcceso === 'registro') {
+      const fullName = document.getElementById('authNombre').value.trim();
+      const role = document.getElementById('authRol').value;
+      if (!fullName) {
+        mostrarMensajeAcceso('Escribe tu nombre para continuar.','error');
+        return;
+      }
+      const {data, error} = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {full_name: fullName, role},
+          emailRedirectTo: window.location.origin
+        }
+      });
+      if (error) throw error;
+      if (data.session) {
+        document.getElementById('authForm').reset();
+        cerrarAcceso();
+        mostrarAviso('¡Tu cuenta fue creada! Ya puedes comenzar en LA VUELTA.');
+      } else {
+        mostrarMensajeAcceso('¡Registro recibido! Revisa tu correo y confirma la cuenta desde el mensaje que te enviamos. Después podrás iniciar sesión.','success');
+        document.getElementById('authPassword').value = '';
+      }
+    } else {
+      const {error} = await supabaseClient.auth.signInWithPassword({email, password});
+      if (error) throw error;
+      document.getElementById('authForm').reset();
+      cerrarAcceso();
+      mostrarAviso('¡Bienvenido! Has iniciado sesión correctamente.');
+    }
+  } catch (error) {
+    console.error('Error de autenticación:', error);
+    let mensaje = error.message || 'Ocurrió un problema. Inténtalo nuevamente.';
+    if (/invalid login credentials/i.test(mensaje)) mensaje = 'El correo o la contraseña no son correctos, o todavía no has confirmado tu correo.';
+    if (/already registered/i.test(mensaje)) mensaje = 'Ese correo ya tiene una cuenta. Prueba iniciar sesión.';
+    mostrarMensajeAcceso(mensaje,'error');
+  } finally {
+    boton.disabled = false;
+    boton.textContent = modoAcceso === 'registro' ? 'Crear mi cuenta' : 'Iniciar sesión';
+  }
+}
+
+async function cerrarSesion() {
+  if (!supabaseClient) return;
+  const {error} = await supabaseClient.auth.signOut();
+  if (error) {
+    mostrarAviso('No pudimos cerrar la sesión. Inténtalo nuevamente.');
+    return;
+  }
+  usuarioActual = null;
+  perfilActual = null;
+  actualizarInterfazUsuario();
+  mostrarAviso('Has cerrado sesión.');
+}
+
+function cerrarAcceso() {
+  document.getElementById('authModal').classList.remove('open');
+}
 
 function normalizar(texto) {
   return texto.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -426,16 +657,13 @@ function normalizar(texto) {
 function renderizarServicios(lista) {
   const contenedor = document.getElementById('listaServicios');
   const contador = document.getElementById('contador');
-
   contador.textContent = lista.length
     ? lista.length + (lista.length === 1 ? ' servicio de demostración encontrado.' : ' servicios de demostración encontrados.')
     : 'No encontramos servicios con esos filtros.';
-
   if (!lista.length) {
     contenedor.innerHTML = '<div class="empty"><h3>No encontramos resultados</h3><p>Prueba otra palabra o selecciona otra categoría.</p><button class="btn btn-secondary" onclick="limpiarFiltros()">Ver todos los servicios</button></div>';
     return;
   }
-
   contenedor.innerHTML = lista.map(servicio => `
     <article class="service">
       <div class="service-art" aria-hidden="true">${servicio.icono}</div>
@@ -453,14 +681,12 @@ function renderizarServicios(lista) {
 function aplicarFiltros() {
   const categoria = document.getElementById('filtroCategoria').value;
   const orden = document.getElementById('orden').value;
-
   let lista = servicios.filter(servicio => {
     const coincideCategoria = !categoria || servicio.categoria === categoria;
     const contenido = normalizar(servicio.nombre + ' ' + servicio.categoria + ' ' + servicio.descripcion);
     const coincideBusqueda = !busquedaActual || contenido.includes(normalizar(busquedaActual));
     return coincideCategoria && coincideBusqueda;
   });
-
   if (orden === 'az') lista.sort((a,b) => a.nombre.localeCompare(b.nombre,'es'));
   renderizarServicios(lista);
 }
@@ -479,6 +705,8 @@ function filtrarCategoria(categoria) {
   document.getElementById('busqueda').value = '';
   document.getElementById('filtroCategoria').value = categoria;
   document.querySelectorAll('.category').forEach(elemento => elemento.classList.remove('active'));
+  const boton = [...document.querySelectorAll('.category')].find(el => el.textContent.includes(categoria));
+  if (boton) boton.classList.add('active');
   aplicarFiltros();
   document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
 }
@@ -489,13 +717,13 @@ function limpiarFiltros() {
   document.getElementById('busqueda').value = '';
   document.getElementById('filtroCategoria').value = '';
   document.getElementById('orden').value = 'default';
+  document.querySelectorAll('.category').forEach(elemento => elemento.classList.remove('active'));
   aplicarFiltros();
 }
 
 function verDetalle(id) {
   const servicio = servicios.find(item => item.id === id);
   if (!servicio) return;
-
   document.getElementById('detalleContenido').innerHTML = `
     <div class="service-art">${servicio.icono}</div>
     <span class="tag">${servicio.categoria}</span>
@@ -503,52 +731,94 @@ function verDetalle(id) {
     <p class="section-desc">${servicio.descripcion}</p>
     <p class="detail-price">${servicio.precio}</p>
     <p class="small">Servicio de demostración. Todavía no corresponde a un proveedor verificado.</p>
-    <button class="btn btn-primary" style="width:100%" onclick="cerrarDetalle();abrirFormulario('solicitud','Estoy interesado en: ${servicio.nombre}')">Solicitar información</button>
+    <button class="btn btn-primary" style="width:100%" onclick="solicitarServicio('${servicio.nombre.replace(/'/g, "\\'")}')">Solicitar información</button>
   `;
   document.getElementById('detalleModal').classList.add('open');
 }
 
-function abrirFormulario(tipo, detalleInicial='') {
-  document.getElementById('tituloModal').textContent =
-    tipo === 'proveedor' ? 'Ofrece tus servicios' : 'Publica una solicitud';
-  document.getElementById('descripcionModal').textContent =
-    tipo === 'proveedor'
-      ? 'Cuéntanos qué servicio te gustaría ofrecer en LA VUELTA.'
-      : 'Cuéntanos qué servicio necesitas encontrar.';
-  document.getElementById('detalle').value = detalleInicial;
-  document.getElementById('modal').classList.add('open');
+function solicitarServicio(nombreServicio) {
+  cerrarDetalle();
+  if (!usuarioActual) {
+    abrirAcceso('registro','cliente');
+    mostrarMensajeAcceso('Para solicitar información, crea primero una cuenta o inicia sesión.','info');
+    return;
+  }
+  document.getElementById('solicitudServicio').value = nombreServicio;
+  document.getElementById('solicitudDetalle').value = '';
+  document.getElementById('solicitudModalidad').value = 'cotizacion';
+  document.getElementById('solicitudMensaje').textContent = '';
+  document.getElementById('solicitudMensaje').className = 'auth-message';
+  document.getElementById('solicitudModal').classList.add('open');
 }
 
-function cerrarModal() {
-  document.getElementById('modal').classList.remove('open');
+function cerrarSolicitud() {
+  document.getElementById('solicitudModal').classList.remove('open');
 }
 
-function cerrarDetalle() {
-  document.getElementById('detalleModal').classList.remove('open');
-}
-
-function enviarFormulario(evento) {
+async function enviarSolicitud(evento) {
   evento.preventDefault();
-  cerrarModal();
-  document.getElementById('formulario').reset();
-  mostrarAviso('Formulario de prueba completado. Aún no se han enviado ni guardado datos.');
+  if (!supabaseClient || !usuarioActual) {
+    cerrarSolicitud();
+    abrirAcceso('login','cliente');
+    mostrarMensajeAcceso('Inicia sesión para guardar tu solicitud.','info');
+    return;
+  }
+
+  const boton = document.getElementById('solicitudEnviar');
+  const serviceName = document.getElementById('solicitudServicio').value.trim();
+  const details = document.getElementById('solicitudDetalle').value.trim();
+  const modality = document.getElementById('solicitudModalidad').value;
+  boton.disabled = true;
+  boton.textContent = 'Enviando...';
+
+  try {
+    const {error} = await supabaseClient.from('service_requests').insert({
+      client_id: usuarioActual.id,
+      service_name: serviceName,
+      details,
+      modality
+    });
+    if (error) throw error;
+    cerrarSolicitud();
+    document.getElementById('solicitudForm').reset();
+    mostrarAviso('¡Solicitud guardada! Podrás consultarla desde tu cuenta cuando habilitemos el panel de seguimiento.');
+  } catch (error) {
+    console.error('Error al guardar la solicitud:', error);
+    const caja = document.getElementById('solicitudMensaje');
+    caja.textContent = 'No pudimos guardar la solicitud. ' + (error.message || 'Inténtalo de nuevo.');
+    caja.className = 'auth-message show error';
+  } finally {
+    boton.disabled = false;
+    boton.textContent = 'Enviar solicitud';
+  }
+}
+
+function publicarSolicitud() {
+  if (!usuarioActual) {
+    abrirAcceso('registro','cliente');
+    mostrarMensajeAcceso('Crea una cuenta de cliente para publicar solicitudes cuando esa función esté habilitada.','info');
+    return;
+  }
+  mostrarAviso('Tu cuenta está activa. La publicación de solicitudes se habilitará en la siguiente etapa.');
 }
 
 function mostrarAviso(mensaje) {
   const toast = document.getElementById('toast');
   toast.textContent = mensaje;
   toast.classList.add('show');
-  window.setTimeout(() => toast.classList.remove('show'),3500);
+  window.setTimeout(() => toast.classList.remove('show'),4500);
 }
 
 document.addEventListener('keydown',evento => {
   if (evento.key === 'Escape') {
-    cerrarModal();
+    cerrarAcceso();
     cerrarDetalle();
+    cerrarSolicitud();
   }
 });
 
 renderizarServicios(servicios);
+iniciarSupabase();
 </script>
 </body>
 </html>
