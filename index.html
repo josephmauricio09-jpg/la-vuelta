@@ -4,345 +4,551 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LA VUELTA conecta personas, profesionales y negocios con nuevas oportunidades en Colombia.">
 <title>LA VUELTA | Donde las oportunidades se encuentran</title>
 <style>
 :root {
   --verde:#0b3d2e;
+  --verde2:#145943;
   --dorado:#f4b000;
   --crema:#f8f1e1;
   --texto:#26332b;
+  --gris:#68746c;
+  --blanco:#fff;
+  --borde:#e6ebe6;
+  --sombra:0 12px 35px rgba(11,61,46,.08);
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
   margin:0;
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   color:var(--texto);
+  background:#fff;
 }
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+a {color:inherit}
+.container {width:min(1120px,90%);margin:auto}
 header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 7%;
-  border-bottom:1px solid #eee;
-  gap:15px;
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--borde);
+  backdrop-filter:blur(12px);
+}
+.navbar {
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
 }
 .logo {
+  font-size:23px;font-weight:900;letter-spacing:1px;
+  color:var(--verde);text-decoration:none;white-space:nowrap;
+}
+.logo span {color:var(--dorado)}
+nav {display:flex;align-items:center;gap:25px}
+nav a {
+  text-decoration:none;font-size:14px;font-weight:600;
   color:var(--verde);
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
 }
-.logo span { color:var(--dorado); }
-nav { display:flex; gap:22px; }
-nav a { text-decoration:none; color:var(--verde); }
-button {
-  padding:12px 17px;
-  border:0;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:bold;
+nav a:hover {color:#a77b00}
+.actions {display:flex;gap:9px}
+.btn {
+  border:0;border-radius:8px;padding:12px 17px;
+  font-weight:700;transition:.2s;
 }
-.primary { background:var(--verde); color:white; }
-.secondary { background:white; color:var(--verde); border:1px solid var(--verde); }
+.btn:hover {transform:translateY(-2px)}
+.btn-primary {background:var(--verde);color:white}
+.btn-primary:hover {background:var(--verde2)}
+.btn-secondary {
+  color:var(--verde);background:white;
+  border:1px solid var(--verde);
+}
+.btn-gold {background:var(--dorado);color:#18271f}
 .hero {
-  background:var(--crema);
-  padding:85px 8%;
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  align-items:center;
-  gap:35px;
+  background:var(--crema);padding:76px 0 85px;
 }
-.hero h1 {
-  font-size:clamp(40px,6vw,65px);
-  color:var(--verde);
-  line-height:1.05;
-  margin:15px 0;
+.hero-grid {
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:45px;align-items:center;
 }
-.hero p { font-size:18px; line-height:1.6; color:#58645b; }
 .eyebrow {
-  color:#927000;
-  font-weight:bold;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  font-size:12px;
+  color:#927000;font-weight:800;font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+h1 {
+  color:var(--verde);font-size:clamp(40px,6vw,67px);
+  line-height:1.04;margin:17px 0;
+  letter-spacing:-2px;
+}
+.hero-copy {
+  color:#59675e;font-size:18px;line-height:1.7;
+  max-width:620px;
 }
 .search {
-  display:flex;
-  gap:8px;
-  margin-top:25px;
-  background:white;
-  padding:8px;
-  border-radius:10px;
+  display:flex;gap:9px;background:white;
+  padding:8px;border-radius:11px;
+  box-shadow:var(--sombra);margin-top:27px;
 }
 .search input {
-  flex:1;
-  min-width:0;
-  border:0;
-  padding:12px;
-  outline:none;
-  font-size:15px;
+  flex:1;min-width:0;border:0;outline:0;
+  padding:12px;font-size:15px;
+}
+.hero-note {font-size:12px;color:var(--gris);margin-top:13px}
+.symbol-wrap {
+  display:grid;place-items:center;
 }
 .symbol {
-  width:260px;
-  height:260px;
-  border-radius:50%;
-  background:var(--verde);
-  color:var(--dorado);
-  display:grid;
-  place-items:center;
-  font-size:130px;
-  font-weight:bold;
-  margin:auto;
-  box-shadow:15px 15px 0 var(--dorado);
+  width:250px;height:250px;border-radius:50%;
+  background:var(--verde);color:var(--dorado);
+  display:grid;place-items:center;font-size:130px;
+  font-weight:900;box-shadow:17px 17px 0 var(--dorado);
 }
-section { padding:65px 8%; }
-h2 { color:var(--verde); font-size:32px; }
+section {padding:70px 0}
+.section-head {margin-bottom:27px}
+h2 {color:var(--verde);font-size:32px;margin:10px 0}
+.section-desc {color:var(--gris);line-height:1.6}
 .categories {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px;
-  margin-top:28px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
 }
 .category {
-  border:1px solid #e4e9e4;
-  border-radius:13px;
-  padding:23px;
-  background:white;
+  border:1px solid var(--borde);border-radius:13px;
+  padding:22px;background:white;text-align:left;
+  transition:.2s;cursor:pointer;
 }
-.category .emoji { font-size:30px; }
-.category h3 { color:var(--verde); }
-.category p { color:#66736b; font-size:14px; line-height:1.5; }
-.category button { margin-top:10px; }
-.how { background:#f6f8f5; }
+.category:hover,.category.active {
+  border-color:var(--dorado);transform:translateY(-3px);
+  box-shadow:var(--sombra);
+}
+.category .emoji {font-size:30px}
+.category h3 {color:var(--verde);font-size:17px;margin:13px 0 7px}
+.category p {font-size:13px;color:var(--gris);line-height:1.5;margin:0}
+.category.active {background:#fffaf0}
+.catalog {background:#f7f9f6}
+.catalog-top {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;margin-bottom:22px;
+}
+.catalog-controls {display:flex;gap:10px;flex-wrap:wrap}
+.catalog-controls select {
+  padding:11px;border:1px solid var(--borde);
+  border-radius:8px;background:white;color:var(--verde);
+}
+.services {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.service {
+  background:white;border:1px solid var(--borde);
+  border-radius:13px;overflow:hidden;box-shadow:0 5px 18px rgba(0,0,0,.025);
+  display:flex;flex-direction:column;
+}
+.service-art {
+  height:125px;display:grid;place-items:center;
+  background:var(--crema);font-size:48px;
+}
+.service-body {padding:20px;display:flex;flex-direction:column;flex:1}
+.tag {
+  color:#876500;background:#fff4d2;padding:6px 9px;
+  border-radius:20px;font-size:11px;font-weight:700;
+  align-self:flex-start;
+}
+.service h3 {color:var(--verde);font-size:18px;margin:13px 0 7px}
+.service p {font-size:13px;color:var(--gris);line-height:1.55}
+.price {font-weight:800;color:var(--verde);margin:8px 0 15px}
+.service .btn {margin-top:auto}
+.empty {
+  grid-column:1/-1;text-align:center;
+  padding:40px;background:white;border-radius:12px;
+  color:var(--gris);
+}
+.how {background:white}
 .steps {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
 .step {
-  background:white;
-  padding:25px;
-  border-radius:12px;
+  border:1px solid var(--borde);padding:25px;border-radius:12px;
 }
-.step h3 { color:var(--verde); }
-.step p { line-height:1.6; color:#66736b; }
+.step-number {color:var(--dorado);font-weight:900;font-size:26px}
+.step h3 {color:var(--verde)}
+.step p {color:var(--gris);line-height:1.6;font-size:14px}
 .cta {
-  background:var(--verde);
-  color:white;
-  border-radius:15px;
-  padding:35px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
+  background:var(--verde);color:white;border-radius:17px;
+  padding:38px;display:flex;justify-content:space-between;
+  align-items:center;gap:25px;
 }
-.cta h2 { color:white; }
-.cta button { background:var(--dorado); color:#17271e; }
-footer {
-  padding:30px 8% 18px;
-  border-top:1px solid #eee;
-  color:#68746c;
-  font-size:13px;
+.cta h2 {color:white}
+.cta p {color:#d9e4dc;line-height:1.6}
+footer {background:#f8faf7;padding:38px 0 20px}
+.footer-content {
+  display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;
 }
+footer p {color:var(--gris);font-size:13px;line-height:1.6}
 .footer-bottom {
-  text-align:center;
-  border-top:1px solid #eee;
-  margin-top:22px;
-  padding-top:17px;
+  border-top:1px solid var(--borde);margin-top:25px;
+  padding-top:18px;text-align:center;color:var(--gris);font-size:12px;
 }
-.footer-bottom strong { color:var(--verde); }
+.footer-bottom strong {color:var(--verde)}
 .modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#0009;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#0009;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto;
 }
-.modal.open { display:flex; }
+.modal.open {display:flex}
 .panel {
-  background:white;
-  padding:27px;
-  border-radius:14px;
-  width:100%;
-  max-width:440px;
+  width:min(480px,100%);background:white;border-radius:15px;
+  padding:27px;max-height:90vh;overflow:auto;
 }
-.panel h2 { font-size:25px; }
+.panel h2 {font-size:25px}
 .panel input,.panel textarea,.panel select {
-  display:block;
-  width:100%;
-  padding:12px;
-  margin:10px 0;
-  border:1px solid #ddd;
-  border-radius:7px;
+  width:100%;padding:12px;margin:7px 0 13px;
+  border:1px solid #dce3dc;border-radius:7px;
 }
-.panel button { width:100%; margin-top:8px; }
-.small { font-size:12px; color:#68746c; line-height:1.5; }
-@media(max-width:800px) {
-  nav { display:none; }
-  .hero { grid-template-columns:1fr; padding:55px 6%; }
-  .symbol { width:190px; height:190px; font-size:95px; }
-  .categories { grid-template-columns:repeat(2,1fr); }
-  .steps { grid-template-columns:1fr; }
-  .cta { display:block; }
-  .cta button { margin-top:15px; }
+.panel label {font-size:13px;font-weight:700;color:var(--verde)}
+.panel .btn {width:100%;margin-top:8px}
+.panel-close {
+  display:flex;justify-content:flex-end;
 }
-@media(max-width:480px) {
-  header { padding:15px 5%; }
-  header .secondary { display:none; }
-  .categories { gap:9px; }
-  .category { padding:14px; }
-  .search { flex-direction:column; }
+.small {font-size:12px;color:var(--gris);line-height:1.5}
+.toast {
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%);z-index:80;
+  background:var(--verde);color:white;padding:13px 19px;
+  border-radius:9px;box-shadow:var(--sombra);
+  display:none;max-width:90%;text-align:center;
+}
+.toast.show {display:block}
+.detail-price {font-size:20px;font-weight:800;color:var(--verde)}
+@media(max-width:850px) {
+  nav {gap:12px}
+  .actions .btn-secondary {display:none}
+  .categories {grid-template-columns:repeat(2,1fr)}
+  .services {grid-template-columns:repeat(2,1fr)}
+  .hero-grid {grid-template-columns:1fr}
+  .symbol {width:185px;height:185px;font-size:95px}
+}
+@media(max-width:580px) {
+  .navbar {min-height:65px}
+  nav {display:none}
+  .logo {font-size:20px}
+  .actions .btn {padding:10px;font-size:12px}
+  .hero {padding:52px 0}
+  .hero-copy {font-size:16px}
+  .search {flex-direction:column}
+  .search .btn {width:100%}
+  section {padding:52px 0}
+  h2 {font-size:27px}
+  .categories {gap:9px}
+  .category {padding:15px}
+  .category h3 {font-size:15px}
+  .services {grid-template-columns:1fr}
+  .catalog-top {align-items:flex-start;flex-direction:column}
+  .steps {grid-template-columns:1fr}
+  .cta {display:block;padding:26px}
+  .cta .btn {margin-top:12px}
+  .symbol-wrap {padding:15px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">◈ LA <span>VUELTA</span></div>
-  <nav>
-    <a href="#explorar">Explorar</a>
-    <a href="#funciona">Cómo funciona</a>
-    <a href="#ofrecer">Oportunidades</a>
-  </nav>
-  <div>
-    <button class="secondary" onclick="abrir('profesional')">Ofrecer servicios</button>
-    <button class="primary" onclick="abrir('solicitud')">Publicar solicitud</button>
+  <div class="container navbar">
+    <a class="logo" href="#" aria-label="LA VUELTA inicio">◈ LA <span>VUELTA</span></a>
+    <nav>
+      <a href="#explorar">Explorar</a>
+      <a href="#catalogo">Servicios</a>
+      <a href="#funciona">Cómo funciona</a>
+      <a href="#ofrecer">Oportunidades</a>
+    </nav>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="abrirFormulario('proveedor')">Ofrecer servicios</button>
+      <button class="btn btn-primary" onclick="abrirFormulario('solicitud')">Publicar solicitud</button>
+    </div>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Una plataforma hecha para conectar</div>
-      <h1>¿Qué vuelta necesitas resolver?</h1>
-      <p>Encuentra personas, talentos y negocios que pueden ayudarte. O muestra lo que sabes hacer y conecta con nuevas oportunidades en cualquier lugar de Colombia.</p>
-      <div class="search">
-        <input id="busqueda" placeholder="Ej. diseño, plomería, clases...">
-        <button class="primary" onclick="buscar()">Buscar servicios</button>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Una plataforma hecha para conectar</div>
+        <h1>¿Qué vuelta necesitas resolver?</h1>
+        <p class="hero-copy">Encuentra personas, talentos y negocios que pueden ayudarte. O muestra lo que sabes hacer y conecta con nuevas oportunidades en cualquier lugar de Colombia.</p>
+        <div class="search">
+          <input id="busqueda" type="search" placeholder="Ej. diseño, plomería, clases..." aria-label="Buscar servicios" onkeydown="if(event.key==='Enter') buscar()">
+          <button class="btn btn-primary" onclick="buscar()">Buscar servicios</button>
+        </div>
+        <p class="hero-note">Busca por servicio, categoría o palabra clave.</p>
       </div>
-      <p id="resultado" class="small"></p>
+      <div class="symbol-wrap"><div class="symbol">V</div></div>
     </div>
-    <div class="symbol">V</div>
-  </div>
+  </section>
 
   <section id="explorar">
-    <div class="eyebrow">Explora posibilidades</div>
-    <h2>¿Qué estás buscando?</h2>
-    <p>Una vuelta puede empezar con una búsqueda.</p>
-    <div class="categories">
-      <article class="category">
-        <div class="emoji">🛠️</div>
-        <h3>Hogar y reparaciones</h3>
-        <p>Mantenimiento, instalaciones y oficios.</p>
-        <button class="secondary" onclick="elegir('Hogar y reparaciones')">Explorar</button>
-      </article>
-      <article class="category">
-        <div class="emoji">💻</div>
-        <h3>Servicios digitales</h3>
-        <p>Diseño, páginas web, edición y tecnología.</p>
-        <button class="secondary" onclick="elegir('Servicios digitales')">Explorar</button>
-      </article>
-      <article class="category">
-        <div class="emoji">📚</div>
-        <h3>Clases y asesorías</h3>
-        <p>Aprendizaje, acompañamiento y conocimiento.</p>
-        <button class="secondary" onclick="elegir('Clases y asesorías')">Explorar</button>
-      </article>
-      <article class="category">
-        <div class="emoji">🍽️</div>
-        <h3>Negocios y eventos</h3>
-        <p>Comida, fotografía, eventos y mucho más.</p>
-        <button class="secondary" onclick="elegir('Negocios y eventos')">Explorar</button>
-      </article>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Explora posibilidades</div>
+        <h2>¿Qué estás buscando?</h2>
+        <p class="section-desc">Una vuelta puede empezar con una búsqueda. Elige una categoría para descubrir opciones.</p>
+      </div>
+      <div class="categories" id="categorias">
+        <button class="category" onclick="filtrarCategoria('Hogar y reparaciones')">
+          <div class="emoji">🛠️</div><h3>Hogar y reparaciones</h3><p>Mantenimiento, instalaciones y oficios.</p>
+        </button>
+        <button class="category" onclick="filtrarCategoria('Servicios digitales')">
+          <div class="emoji">💻</div><h3>Servicios digitales</h3><p>Diseño, páginas web, edición y tecnología.</p>
+        </button>
+        <button class="category" onclick="filtrarCategoria('Clases y asesorías')">
+          <div class="emoji">📚</div><h3>Clases y asesorías</h3><p>Aprendizaje, acompañamiento y conocimiento.</p>
+        </button>
+        <button class="category" onclick="filtrarCategoria('Negocios y eventos')">
+          <div class="emoji">🍽️</div><h3>Negocios y eventos</h3><p>Comida, fotografía, eventos y mucho más.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalogo">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <div class="eyebrow">Directorio inicial</div>
+          <h2>Servicios disponibles</h2>
+          <p class="section-desc" id="contador">Explora los servicios de demostración.</p>
+        </div>
+        <div class="catalog-controls">
+          <select id="filtroCategoria" onchange="aplicarFiltros()" aria-label="Filtrar por categoría">
+            <option value="">Todas las categorías</option>
+            <option>Hogar y reparaciones</option>
+            <option>Servicios digitales</option>
+            <option>Clases y asesorías</option>
+            <option>Negocios y eventos</option>
+          </select>
+          <select id="orden" onchange="aplicarFiltros()" aria-label="Ordenar servicios">
+            <option value="default">Ordenar</option>
+            <option value="az">Nombre A-Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="services" id="listaServicios" aria-live="polite"></div>
     </div>
   </section>
 
   <section class="how" id="funciona">
-    <div class="eyebrow">Simple y directo</div>
-    <h2>Así funciona LA VUELTA</h2>
-    <div class="steps">
-      <article class="step">
-        <h3>01. Encuentra</h3>
-        <p>Explora servicios y profesionales o cuéntanos qué trabajo necesitas resolver.</p>
-      </article>
-      <article class="step">
-        <h3>02. Elige</h3>
-        <p>Contrata directamente un servicio publicado o solicita una cotización personalizada.</p>
-      </article>
-      <article class="step">
-        <h3>03. Conecta</h3>
-        <p>Encuentra a la persona indicada y acuerda los detalles del trabajo.</p>
-      </article>
+    <div class="container">
+      <div class="eyebrow">Simple y directo</div>
+      <h2>Así funciona LA VUELTA</h2>
+      <div class="steps">
+        <article class="step"><div class="step-number">01</div><h3>Encuentra</h3><p>Explora servicios o cuéntanos qué trabajo necesitas resolver.</p></article>
+        <article class="step"><div class="step-number">02</div><h3>Elige</h3><p>Revisa las opciones y solicita información sobre el servicio.</p></article>
+        <article class="step"><div class="step-number">03</div><h3>Conecta</h3><p>Contacta al proveedor y acuerda los detalles del trabajo.</p></article>
+      </div>
     </div>
   </section>
 
   <section id="ofrecer">
-    <div class="cta">
-      <div>
-        <h2>¿Tienes un talento o servicio para ofrecer?</h2>
-        <p>Haz que más personas conozcan lo que sabes hacer.</p>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <div class="eyebrow" style="color:#f4c94e">Tu talento tiene oportunidades</div>
+          <h2>¿Tienes un talento o servicio para ofrecer?</h2>
+          <p>Haz que más personas conozcan lo que sabes hacer.</p>
+        </div>
+        <button class="btn btn-gold" onclick="abrirFormulario('proveedor')">Quiero ofrecer mis servicios</button>
       </div>
-      <button onclick="abrir('profesional')">Quiero ofrecer mis servicios</button>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="logo">LA <span>VUELTA</span></div>
-  <p>Donde las oportunidades se encuentran.</p>
-  <p>Colombia · Conectamos personas, impulsamos negocios y creamos oportunidades.</p>
-  <div class="footer-bottom">
-    Una iniciativa creada por <strong>Joseph Mauricio Márquez</strong>.
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <a class="logo" href="#">LA <span>VUELTA</span></a>
+        <p>Donde las oportunidades se encuentran.<br>Colombia · Conectamos personas e impulsamos negocios.</p>
+      </div>
+      <div><p><strong>Explora</strong><br><a href="#explorar">Categorías</a><br><a href="#catalogo">Servicios</a></p></div>
+      <div><p><strong>Participa</strong><br><a href="#ofrecer">Ofrece tus servicios</a><br><a href="#funciona">Cómo funciona</a></p></div>
+    </div>
+    <div class="footer-bottom">Una iniciativa creada por <strong>Joseph Mauricio Márquez</strong>.</div>
   </div>
 </footer>
 
-<div class="modal" id="modal">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal" onclick="if(event.target===this) cerrarModal()">
   <div class="panel">
-    <button class="secondary" onclick="cerrar()">Cerrar ✕</button>
-    <h2 id="tituloModal">Publicar una solicitud</h2>
-    <p>Esta es una demostración inicial del formulario.</p>
-    <form onsubmit="enviar(event)">
-      <input required placeholder="Tu nombre">
-      <input required placeholder="Correo o teléfono">
-      <textarea required rows="3" placeholder="Cuéntanos qué servicio necesitas u ofreces"></textarea>
-      <select>
+    <div class="panel-close"><button class="btn btn-secondary" onclick="cerrarModal()">Cerrar ✕</button></div>
+    <h2 id="tituloModal">Solicitar información</h2>
+    <p id="descripcionModal" class="section-desc">Completa los datos de demostración.</p>
+    <form id="formulario" onsubmit="enviarFormulario(event)">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" required maxlength="80" placeholder="Tu nombre">
+      <label for="contacto">Correo o teléfono</label>
+      <input id="contacto" required maxlength="120" placeholder="Tu medio de contacto">
+      <label for="detalle">Cuéntanos más</label>
+      <textarea id="detalle" required maxlength="1000" rows="4" placeholder="Describe lo que necesitas u ofreces"></textarea>
+      <label for="modalTipo">Modalidad</label>
+      <select id="modalTipo">
         <option>Cotización personalizada</option>
         <option>Contratación directa</option>
       </select>
-      <button class="primary" type="submit">Continuar</button>
+      <button class="btn btn-primary" type="submit">Enviar solicitud de prueba</button>
     </form>
-    <p class="small">Esta versión todavía no guarda ni envía datos. No introduzcas información personal real.</p>
-    <p id="mensaje" class="small"></p>
+    <p class="small">Demostración: este formulario no transmite ni almacena datos. No introduzcas información personal real.</p>
   </div>
 </div>
 
+<div class="modal" id="detalleModal" role="dialog" aria-modal="true" aria-labelledby="detalleTitulo" onclick="if(event.target===this) cerrarDetalle()">
+  <div class="panel">
+    <div class="panel-close"><button class="btn btn-secondary" onclick="cerrarDetalle()">Cerrar ✕</button></div>
+    <div id="detalleContenido"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
+const servicios = [
+  {id:1,nombre:'Diseño de logotipos',categoria:'Servicios digitales',descripcion:'Diseño de identidad visual para negocios y emprendimientos.',precio:'Desde $40.000 COP',icono:'🎨'},
+  {id:2,nombre:'Creación de páginas web',categoria:'Servicios digitales',descripcion:'Diseño y desarrollo de páginas web para proyectos y negocios.',precio:'Desde $150.000 COP',icono:'💻'},
+  {id:3,nombre:'Edición de videos',categoria:'Servicios digitales',descripcion:'Edición de videos para redes sociales y contenido digital.',precio:'Cotización personalizada',icono:'🎬'},
+  {id:4,nombre:'Clases particulares',categoria:'Clases y asesorías',descripcion:'Acompañamiento y aprendizaje personalizado.',precio:'Precio por acordar',icono:'📚'},
+  {id:5,nombre:'Reparaciones del hogar',categoria:'Hogar y reparaciones',descripcion:'Mantenimiento y soluciones generales para el hogar.',precio:'Cotización personalizada',icono:'🛠️'},
+  {id:6,nombre:'Instalaciones y mantenimiento',categoria:'Hogar y reparaciones',descripcion:'Apoyo en instalaciones y mantenimiento doméstico.',precio:'Precio por acordar',icono:'🔧'},
+  {id:7,nombre:'Fotografía para eventos',categoria:'Negocios y eventos',descripcion:'Fotografía para celebraciones y actividades especiales.',precio:'Cotización personalizada',icono:'📷'},
+  {id:8,nombre:'Comida para eventos',categoria:'Negocios y eventos',descripcion:'Preparación de alimentos para reuniones y eventos.',precio:'Precio por acordar',icono:'🍽️'}
+];
+
+let categoriaActual = '';
+let busquedaActual = '';
+
+function normalizar(texto) {
+  return texto.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+
+function renderizarServicios(lista) {
+  const contenedor = document.getElementById('listaServicios');
+  const contador = document.getElementById('contador');
+
+  contador.textContent = lista.length
+    ? lista.length + (lista.length === 1 ? ' servicio de demostración encontrado.' : ' servicios de demostración encontrados.')
+    : 'No encontramos servicios con esos filtros.';
+
+  if (!lista.length) {
+    contenedor.innerHTML = '<div class="empty"><h3>No encontramos resultados</h3><p>Prueba otra palabra o selecciona otra categoría.</p><button class="btn btn-secondary" onclick="limpiarFiltros()">Ver todos los servicios</button></div>';
+    return;
+  }
+
+  contenedor.innerHTML = lista.map(servicio => `
+    <article class="service">
+      <div class="service-art" aria-hidden="true">${servicio.icono}</div>
+      <div class="service-body">
+        <span class="tag">${servicio.categoria}</span>
+        <h3>${servicio.nombre}</h3>
+        <p>${servicio.descripcion}</p>
+        <div class="price">${servicio.precio}</div>
+        <button class="btn btn-primary" onclick="verDetalle(${servicio.id})">Ver servicio</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+function aplicarFiltros() {
+  const categoria = document.getElementById('filtroCategoria').value;
+  const orden = document.getElementById('orden').value;
+
+  let lista = servicios.filter(servicio => {
+    const coincideCategoria = !categoria || servicio.categoria === categoria;
+    const contenido = normalizar(servicio.nombre + ' ' + servicio.categoria + ' ' + servicio.descripcion);
+    const coincideBusqueda = !busquedaActual || contenido.includes(normalizar(busquedaActual));
+    return coincideCategoria && coincideBusqueda;
+  });
+
+  if (orden === 'az') lista.sort((a,b) => a.nombre.localeCompare(b.nombre,'es'));
+  renderizarServicios(lista);
+}
+
 function buscar() {
-  const texto = document.getElementById('busqueda').value.trim();
-  document.getElementById('resultado').textContent = texto
-    ? 'La búsqueda de "' + texto + '" estará disponible cuando conectemos el catálogo de servicios.'
-    : 'Escribe qué servicio estás buscando.';
+  busquedaActual = document.getElementById('busqueda').value.trim();
+  document.getElementById('filtroCategoria').value = '';
+  categoriaActual = '';
+  aplicarFiltros();
+  document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
 }
-function elegir(categoria) {
-  document.getElementById('busqueda').value = categoria;
-  document.getElementById('explorar').scrollIntoView({behavior:'smooth'});
-  buscar();
+
+function filtrarCategoria(categoria) {
+  categoriaActual = categoria;
+  busquedaActual = '';
+  document.getElementById('busqueda').value = '';
+  document.getElementById('filtroCategoria').value = categoria;
+  document.querySelectorAll('.category').forEach(elemento => elemento.classList.remove('active'));
+  aplicarFiltros();
+  document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
 }
-function abrir(tipo) {
+
+function limpiarFiltros() {
+  categoriaActual = '';
+  busquedaActual = '';
+  document.getElementById('busqueda').value = '';
+  document.getElementById('filtroCategoria').value = '';
+  document.getElementById('orden').value = 'default';
+  aplicarFiltros();
+}
+
+function verDetalle(id) {
+  const servicio = servicios.find(item => item.id === id);
+  if (!servicio) return;
+
+  document.getElementById('detalleContenido').innerHTML = `
+    <div class="service-art">${servicio.icono}</div>
+    <span class="tag">${servicio.categoria}</span>
+    <h2 id="detalleTitulo">${servicio.nombre}</h2>
+    <p class="section-desc">${servicio.descripcion}</p>
+    <p class="detail-price">${servicio.precio}</p>
+    <p class="small">Servicio de demostración. Todavía no corresponde a un proveedor verificado.</p>
+    <button class="btn btn-primary" style="width:100%" onclick="cerrarDetalle();abrirFormulario('solicitud','Estoy interesado en: ${servicio.nombre}')">Solicitar información</button>
+  `;
+  document.getElementById('detalleModal').classList.add('open');
+}
+
+function abrirFormulario(tipo, detalleInicial='') {
   document.getElementById('tituloModal').textContent =
-    tipo === 'profesional' ? 'Ofrece tus servicios' : 'Publica una solicitud';
+    tipo === 'proveedor' ? 'Ofrece tus servicios' : 'Publica una solicitud';
+  document.getElementById('descripcionModal').textContent =
+    tipo === 'proveedor'
+      ? 'Cuéntanos qué servicio te gustaría ofrecer en LA VUELTA.'
+      : 'Cuéntanos qué servicio necesitas encontrar.';
+  document.getElementById('detalle').value = detalleInicial;
   document.getElementById('modal').classList.add('open');
 }
-function cerrar() {
+
+function cerrarModal() {
   document.getElementById('modal').classList.remove('open');
 }
-function enviar(evento) {
-  evento.preventDefault();
-  document.getElementById('mensaje').textContent =
-    '¡Formulario probado! Más adelante conectaremos esta función para guardar solicitudes.';
+
+function cerrarDetalle() {
+  document.getElementById('detalleModal').classList.remove('open');
 }
+
+function enviarFormulario(evento) {
+  evento.preventDefault();
+  cerrarModal();
+  document.getElementById('formulario').reset();
+  mostrarAviso('Formulario de prueba completado. Aún no se han enviado ni guardado datos.');
+}
+
+function mostrarAviso(mensaje) {
+  const toast = document.getElementById('toast');
+  toast.textContent = mensaje;
+  toast.classList.add('show');
+  window.setTimeout(() => toast.classList.remove('show'),3500);
+}
+
+document.addEventListener('keydown',evento => {
+  if (evento.key === 'Escape') {
+    cerrarModal();
+    cerrarDetalle();
+  }
+});
+
+renderizarServicios(servicios);
 </script>
 </body>
 </html>
